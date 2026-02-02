@@ -1,0 +1,48 @@
+# Example Terraform Variables File
+# Copy this file to terraform.tfvars and customize for your deployment
+
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Application Configuration
+app_name    = "ip-viewer"
+environment = "prod"
+
+# Container Configuration
+# container_image will be set by CI/CD or manually after building
+# container_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/ip-viewer-prod:v1.0.0"
+container_port = 8080
+
+# Network Configuration
+vpc_cidr           = "10.0.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b"]
+
+# ECS Configuration
+task_cpu     = 256  # 0.25 vCPU
+task_memory  = 512  # 512 MB
+desired_count = 2    # Number of tasks
+
+# ECR Configuration
+ecr_image_retention_count = 5
+
+# ========================================
+# Alternative Configurations
+# ========================================
+
+# Development Environment
+# environment = "dev"
+# desired_count = 1
+# task_cpu = 256
+# task_memory = 512
+
+# Staging Environment
+# environment = "staging"
+# desired_count = 2
+# task_cpu = 256
+# task_memory = 512
+
+# Production Environment (Higher Resources)
+# environment = "prod"
+# desired_count = 3
+# task_cpu = 512
+# task_memory = 1024
